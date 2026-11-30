@@ -5,12 +5,13 @@
 
 <mapper namespace="com.yejian.mapper.ApplicationMapper">
 
+
     <select id="pageQuery" resultType="VO.ApplicationVO">
         <!--这里直接写-->
-        select a.id, a.user_name,a.apply_reason,a.status from application as a
+        select a.id, a.user_account,a.apply_reason,a.status,a.create_time from application as a
         <where>
-            <if test="userName !=null">
-                and user_name =#{userName}
+            <if test="userAccount!=null">
+                and user_account =#{userAccount}
             </if>
             <if test="status !=null">
                 and status =#{status}
@@ -25,4 +26,28 @@
         </where>
         order by a.create_time desc
     </select>
+    <select id="get" resultType="Entity.Application">
+        select * from application
+        <where>
+            <if test="id !=null">
+                and id!=#{id}
+            </if>
+            <if test="userAccount!=null">
+                and user_account=#{userAccount}
+            </if>
+            <if test="createTime!=null">
+                and create_time =#{createTime}
+            </if>
+            <if test="status!=null">
+                and status =#{status}
+            </if>
+            <if test="rejectionReason!=null">
+                and rejection_reason=#{rejectionReason}
+            </if>
+            <if test="applyReason!=null">
+                and apply_reason=#{applyReason}
+            </if>
+        </where>
+    </select>
+
 </mapper>

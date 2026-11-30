@@ -1,5 +1,6 @@
 package context;
 //ThreadLocal
+//盒子里面存的就是你想填的值就是了
 public class BaseContext {
 
     public static ThreadLocal<Long> threadLocal=new ThreadLocal<>();

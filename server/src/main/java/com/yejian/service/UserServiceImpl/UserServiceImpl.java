@@ -37,7 +37,6 @@ public class UserServiceImpl implements UserService {
     @Autowired
     JwtProperties jwtProperties;
 
-
     //返回的是Vo类就是了;
     @Override
     public Result login(UserLoginDTO userLoginDTO) {
@@ -76,7 +75,9 @@ public class UserServiceImpl implements UserService {
         //使用JwtProperties,要先注入，他是Resource
         String token=JwtUtil.createJWT(jwtProperties.userSecretKey, jwtProperties.getUserTtl(), claims);
         log.info("用户JWT令牌:"+token);
-
+        //另外是可以将JWt令牌存入Redis即可:
+        stringRedisTemplate.opsForValue().set(JwtConstant.JWT_USER+user.getId(),token,2, TimeUnit.HOURS);
+        log.info("将用户令牌存入redis");
         //不过我感觉这里也是可以用redis存入数据的
 
         //存了ThreadLocal有什么用，另外就是

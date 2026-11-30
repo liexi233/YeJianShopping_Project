@@ -1,11 +1,9 @@
 package com.yejian.controller;
 
 import Constant.UserConstant;
-import DTO.CheckUserDTO;
-import DTO.ForgetSubmitUserDTO;
-import DTO.ForgetUserDTO;
-import DTO.UserLoginDTO;
+import DTO.*;
 import code.Code;
+import com.yejian.service.ApplicationService;
 import com.yejian.service.UserService;
 import context.BaseContext;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +27,8 @@ public class UserController {
     @Autowired
     StringRedisTemplate stringRedisTemplate;
 
+    @Autowired
+    ApplicationService applicationService;
 
     //登录请求,这里测试一下;
     @PostMapping("/login")
@@ -75,6 +75,14 @@ public class UserController {
     public Result<Long> my(){
         Long userId= BaseContext.getCurrentId();
         return Result.success(userId);
+    }
+
+    //用户提交申请开店的理由
+    @PostMapping("/setup")
+    public Result setup(@RequestBody ApplicationDTO applicationDTO){
+        //测试一下;
+        //写在application的业务层即可
+        return applicationService.AddApplication(applicationDTO);
     }
 
 }

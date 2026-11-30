@@ -52,6 +52,7 @@ public class RegisterServiceImpl implements RegisterService {
         User user = new User();
         BeanUtils.copyProperties(registerDTO,user);
         user.setCreateTime(LocalDateTime.now());
+        user.setStatus(0);
         userMapper.insert(user);
 
     }

@@ -1,14 +1,13 @@
 package com.yejian.controller;
 
 import DTO.ApplicationPageQueryDTO;
+import DTO.ApplicationStatusDTO;
 import com.yejian.mapper.ApplicationMapper;
 import com.yejian.service.ApplicationService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import result.PageResult;
 import result.Result;
 
@@ -31,6 +30,13 @@ public class ApplicationController {
         PageResult pageResult = applicationService.pageQuery(applicationPageQueryDTO);
         return Result.success(pageResult);
     }
-
+    //这里的话
+    //不用怎么着急写，在前端那里mounted hook again即可
+    @PostMapping("/setStatus")
+    public Result setStatus(@RequestBody ApplicationStatusDTO applicationStatusDTO){
+        log.info("修改用户的商户开店状态");
+        //多表关联
+        return applicationService.setStatus(applicationStatusDTO);
+    }
 
 }

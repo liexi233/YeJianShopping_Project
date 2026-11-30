@@ -58,7 +58,9 @@ addInterceptors(...)：就是 Spring MVC 初始化时会调用的配置方法，
                 );
         //好烦;
         registry.addInterceptor(jwtManagerTokenInterceptor)
-                .addPathPatterns("/manager/**")
+                .addPathPatterns("/manager/**",
+                        "/application/**"
+                        )
                 .excludePathPatterns(
                         "/manager/login"
                 );
