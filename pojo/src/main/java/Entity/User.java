@@ -10,7 +10,7 @@ public class User {
     String userAccount;
     String password;
     LocalDateTime createTime;
-    Integer status; //建议搞成包装类即可，这里也是:
+
     String phone;
 
 }

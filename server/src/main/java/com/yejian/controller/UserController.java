@@ -55,7 +55,7 @@ public class UserController {
         try {
             stringRedisTemplate.opsForValue().set(UserConstant.ForgetPwdVCodePrefix+userAccount+":"+phone,scode, 2,TimeUnit.MINUTES);
             log.info("验证码成功发送!");
-            return Result.success(scode);
+            return Result.success();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

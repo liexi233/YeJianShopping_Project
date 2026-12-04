@@ -27,8 +27,4 @@ public interface UserMapper {
     @Update("update user set password=#{password} where user_account=#{userAccount}")
     void delegatePwd(@Param("userAccount")String userAccount, @Param("password")String password);
 
-
-
-    @Update("update user set status=#{i} where user_account=#{userAccount}")
-    void updateStatus(int i, String userAccount);
 }

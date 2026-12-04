@@ -3,6 +3,7 @@ package context;
 //盒子里面存的就是你想填的值就是了
 public class BaseContext {
 
+    //注意存的是用户ID
     public static ThreadLocal<Long> threadLocal=new ThreadLocal<>();
 
     //设置盒子;

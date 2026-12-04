@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import properties.JwtProperties;
 import result.Result;
@@ -37,6 +38,11 @@ public class UserServiceImpl implements UserService {
     @Autowired
     JwtProperties jwtProperties;
 
+    //
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     //返回的是Vo类就是了;
     @Override
     public Result login(UserLoginDTO userLoginDTO) {
@@ -54,10 +60,13 @@ public class UserServiceImpl implements UserService {
         if(user==null)
         {
             log.error("该用户不存在!");
-            return Result.error("该用户不存在!!!请注册");
+            return Result.error("用户名或者密码错误,请重试!");
         }
         //再是看密码是否正确:
-        if(!user.getPassword().equals(given_password))
+        /*
+        matches(raw, hash) 内部会从 hash 里取出盐、用同样参数重算、再比较。你永远不能把用户输入 encode 一遍去比字符串——盐是随机的，每次结果都不同
+         */
+        if(!passwordEncoder.matches(userLoginDTO.getPassword(),user.getPassword()))
         {
             log.error("用户名或者密码错误,请重试!");
             return Result.error("用户名或者密码错误,请重试!");
@@ -141,7 +150,8 @@ public class UserServiceImpl implements UserService {
 
         //这个时候可以修改密码了;
         //账户和密码即可
-        userMapper.delegatePwd(userAccount,password);
+        //密码安全:
+        userMapper.delegatePwd(userAccount,passwordEncoder.encode(password));
         log.info("修改成功!!");
         return Result.success();
     }

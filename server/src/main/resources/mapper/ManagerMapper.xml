@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.yejian.mapper.ManagerMapper">
+    <!--参数类型需要明确-->
+    <insert id="add" parameterType="Entity.Manager">
+        insert into manager (name,password,status,create_time,update_time,create_manager,update_manager)
+        values(#{name},#{password},#{status},#{createTime},#{updateTime},#{createManager},#{updateManager});
+    </insert>
+    <update id="edit">
+        update manager set password=#{password},status=#{status},update_manager=#{updateManager},update_time=#{updateTime} where name=#{name}
+    </update>
+    <select id="pageQuery" resultType="VO.ManagerPageVO">
+        select name,status,create_time,create_manager
+        from manager
+        <where>
+            <if test="name !=null and name !=''">
+                and name like concat('%',#{name},'%')
+            </if>
+
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+
+            <if test="startDate != null">
+                AND create_time &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+            AND create_time &lt; DATE_ADD(#{endDate}, INTERVAL 1 DAY)
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+</mapper>

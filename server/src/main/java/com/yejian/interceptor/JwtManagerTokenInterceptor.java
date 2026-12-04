@@ -80,4 +80,12 @@ public class JwtManagerTokenInterceptor implements HandlerInterceptor {
         }
 
     }
+
+    //好像还有善后工作，也就是线程池复用的那个就是了
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex)
+    {
+        BaseContext.removeCurrentId();
+    }
+
 }

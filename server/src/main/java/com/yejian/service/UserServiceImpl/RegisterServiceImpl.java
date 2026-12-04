@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import result.Result;
 import tools.jackson.databind.annotation.JsonAppend;
@@ -29,7 +30,8 @@ public class RegisterServiceImpl implements RegisterService {
 
     @Autowired
     private UserMapper userMapper;
-
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public Result getCode(String phone,String userAccount) {
@@ -50,9 +52,14 @@ public class RegisterServiceImpl implements RegisterService {
     public void register(RegisterDTO registerDTO) {
         //这里的话;
         User user = new User();
-        BeanUtils.copyProperties(registerDTO,user);
+        /*
+        BeanUtils.copyProperties(dto, user) 会把 DTO 里所有同名字段原样搬进实体。今天它是密码，明天你在 DTO 里加个 status、role、id，前端传什么就写什么。这叫批量赋值漏洞，是「密码明文」的孪生兄弟。
+         */
+        //这里为了安全问题，不用copyProperties了;
+        user.setUserAccount(registerDTO.getUserAccount());
+        user.setPhone(registerDTO.getPhone());
+        user.setPassword(passwordEncoder.encode(registerDTO.getPassword()));
         user.setCreateTime(LocalDateTime.now());
-        user.setStatus(0);
         userMapper.insert(user);
 
     }

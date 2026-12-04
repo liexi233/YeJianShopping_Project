@@ -12,6 +12,7 @@ public class Manager {
     LocalDateTime createTime;
     LocalDateTime updateTime;
     //也是id;
+    Integer status;
     Long updateManager;
     Long createManager;
 }
